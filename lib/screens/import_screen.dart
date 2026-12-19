@@ -29,10 +29,15 @@ class ImportScreen extends StatelessWidget {
         .recipes
         .any((r) => r.title == shared.recipe.title && r.receivedFrom == shared.recipe.receivedFrom);
     return Scaffold(
-      appBar: AppBar(title: Text('$from ділиться рецептом')),
+      appBar: AppBar(title: const Text('Рецепт від друга')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text('$from ділиться з тобою рецептом. Збережи його, і він завжди буде під рукою.',
+                style: Theme.of(context).textTheme.bodyLarge),
+          ),
           if (already)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),

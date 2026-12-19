@@ -13,6 +13,9 @@ import 'friends_tab.dart';
 import 'import_screen.dart';
 import 'recipes_tab.dart';
 
+/// Set by main() on the web build before Flutter touches the URL.
+String? initialWebFragment;
+
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -33,7 +36,8 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _listenForLinks() async {
     if (kIsWeb) {
       // On the web build the shared recipe arrives in the address bar.
-      final payload = payloadFromUri(Uri.base);
+      final fragment = initialWebFragment ?? '';
+      final payload = fragment.length > 20 ? fragment : null;
       if (payload != null) WidgetsBinding.instance.addPostFrameCallback((_) => openPayload(payload));
       return;
     }

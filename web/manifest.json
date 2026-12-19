@@ -1,11 +1,11 @@
 {
-    "name": "kuhtyk",
-    "short_name": "kuhtyk",
+    "name": "Кухтик",
+    "short_name": "Кухтик",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Кухтик — сімейні рецепти",
+    "background_color": "#FFF4DC",
+    "theme_color": "#FF5A1F",
+    "description": "Сімейні рецепти",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

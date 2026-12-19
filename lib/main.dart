@@ -10,6 +10,8 @@ import 'screens/home_shell.dart';
 import 'theme.dart';
 
 Future<void> main() async {
+  // On the web build a shared recipe arrives in the address bar after '#'.
+  if (kIsWeb) initialWebFragment = Uri.base.fragment;
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     for (final font in ['Rubik', 'Nunito']) {

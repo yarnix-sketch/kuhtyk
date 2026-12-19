@@ -1,17 +1,18 @@
-# kuhtyk
+# Кухтик
 
-Кухтик — сімейні рецепти
+Сімейні рецепти: встав текст, і додаток гарно його оформить, розкладе по розділах, перерахує грами в ложки, збереже копію на Google Диску та дасть поділитися з друзями.
 
-## Getting Started
+Flutter, Android першим (iOS готовий до збірки на Mac).
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter test
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/logic/` — розбір тексту рецепта, категорії, одиниці й щільності, кодування посилань
+- `lib/screens/`, `lib/widgets/` — інтерфейс і міні-ілюстрації
+- `lib/data/` — збереження на пристрої і резервна копія на Google Диску
+- `docs/` — сайт для GitHub Pages: головна, політика конфіденційності, сторінка відкриття рецепта
+- `store/` — іконка, графіка і тексти для Google Play
+- [docs/PUBLISHING.md](docs/PUBLISHING.md) — як опублікувати в Google Play

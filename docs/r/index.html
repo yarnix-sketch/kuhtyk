@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Рецепт у Кухтику</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="brand" href="../"><img src="../icon.png" alt=""><span>Кухтик</span></a>
+  <div id="app"><p>Відкриваю рецепт…</p></div>
+</main>
+<script>
+// The recipe travels inside the link after "#": gzip + base64url JSON.
+// Nothing is sent to any server.
+const PLAY = 'https://play.google.com/store/apps/details?id=app.kuhtyk';
+const UNITS = {g:['г','г','г'],kg:['кг','кг','кг'],ml:['мл','мл','мл'],l:['л','л','л'],
+  tsp:['ч. л.','ч. л.','ч. л.'],tbsp:['ст. л.','ст. л.','ст. л.'],cup:['склянка','склянки','склянок'],
+  pcs:['шт.','шт.','шт.'],clove:['зубчик','зубчики','зубчиків'],pinch:['щіпка','щіпки','щіпок'],
+  bunch:['пучок','пучки','пучків'],pack:['пачка','пачки','пачок']};
+const CATS = {soups:'Перші страви',mains:'Другі страви',salads:'Салати',snacks:'Закуски',baking:'Випічка',
+  desserts:'Десерти',breakfast:'Сніданки',sauces:'Соуси й маринади',drinks:'Напої',preserves:'Заготовки',
+  ukrainian:'Українська кухня',georgian:'Грузинська кухня',italian:'Італійська кухня',asian:'Азійська кухня',
+  uzbek:'Узбецька кухня',french:'Французька кухня',mexican:'Мексиканська кухня',middle_east:'Близькосхідна кухня',
+  grill:'Мангал',holiday:'Святковий стіл',lent:'Пісне й веган',kids:'Для дітей',quick:'Швидко'};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function frac(v){
+  const w=Math.floor(v), r=v-w;
+  const opts=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
+  let best=opts[0]; for(const o of opts) if(Math.abs(r-o[0])<Math.abs(r-best[0])) best=o;
+  const whole=best[0]===1?w+1:w;
+  if(!best[1]) return String(whole);
+  return whole===0?best[1]:whole+best[1];
+}
+function label(u,a){
+  const l=UNITS[u]; if(!l) return '';
+  if(a!==Math.round(a)) return l[1];
+  const n=Math.abs(Math.round(a)), m10=n%10, m100=n%100;
+  if(m10===1&&m100!==11) return l[0];
+  if(m10>=2&&m10<=4&&(m100<12||m100>14)) return l[1];
+  return l[2];
+}
+function amount(i){
+  if(i.a==null) return i.o||'';
+  const n=i.x!=null?frac(i.a)+'–'+frac(i.x):frac(i.a);
+  return (n+' '+(i.u?label(i.u,i.x??i.a):(i.t||''))).trim();
+}
+async function decode(payload){
+  let b=payload.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+  const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+async function main(){
+  const app=document.getElementById('app');
+  const payload=location.hash.slice(1);
+  if(!payload){app.innerHTML='<p>У посиланні немає рецепта. Попроси друга надіслати ще раз.</p>';return;}
+  let d;
+  try{d=await decode(payload);}catch(e){app.innerHTML='<p>Посилання пошкоджене. Попроси друга надіслати ще раз.</p>';return;}
+  document.title=d.t+' · Кухтик';
+  const intent='intent://r?d='+payload+'#Intent;scheme=kuhtyk;package=app.kuhtyk;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  const meta=[...(d.c||[]).map(c=>CATS[c]).filter(Boolean), d.m].filter(Boolean).join(' · ');
+  let h='';
+  if(d.f) h+='<p class="meta"><b>'+esc(d.f)+'</b> ділиться рецептом</p>';
+  h+='<h1>'+esc(d.t)+'</h1>';
+  if(meta) h+='<p class="meta">'+esc(meta)+'</p>';
+  if(d.a) h+='<p class="meta">Автор: '+esc(d.a)+'</p>';
+  if(isAndroid) h+='<a class="btn primary" href="'+esc(intent)+'">Відкрити в Кухтику</a>';
+  h+='<div class="card"><h2 style="margin-top:0">Інгредієнти</h2><ul class="ing">';
+  for(const i of d.i||[]){
+    if(i.h){h+='<li class="h">'+esc(i.n)+'</li>';continue;}
+    h+='<li><span>'+esc(i.n)+(i.o&&i.a!=null?' <span class="meta">('+esc(i.o)+')</span>':'')+'</span><b>'+esc(amount(i))+'</b></li>';
+  }
+  h+='</ul></div>';
+  if((d.s||[]).length){h+='<h2>Приготування</h2><ol class="steps">'+d.s.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>';}
+  if(d.n) h+='<div class="note">'+esc(d.n).replace(/\n/g,'<br>')+'</div>';
+  h+='<div class="card"><b>Збережи рецепт у себе.</b> У Кухтику він буде гарно оформлений, а грами можна перемкнути на ложки.<a class="btn light" href="'+PLAY+'">Встановити Кухтик з Google Play</a></div>';
+  app.innerHTML=h;
+}
+main();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+@font-face{font-family:Rubik;font-weight:800;src:url(fonts/Rubik-800.ttf)}
+@font-face{font-family:Nunito;font-weight:400;src:url(fonts/Nunito-400.ttf)}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/Nunito-800.ttf)}
+:root{--tomato:#FF5A1F;--deep:#D63A17;--yellow:#FFE066;--cream:#FFF4DC;--ink:#2B211B;--soft:#5C4A3D;--sand:#F3EADC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1,h2{font-family:Rubik,system-ui,sans-serif;font-weight:800;line-height:1.15}
+h1{font-size:34px;margin:12px 0 6px}
+h2{font-size:21px;margin:26px 0 8px}
+a{color:var(--deep)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:52px;height:52px}
+.brand span{font-family:Rubik,sans-serif;font-weight:800;font-size:30px;color:var(--tomato);text-shadow:2px 2px 0 var(--ink)}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:16px;margin:16px 0}
+.btn{display:block;text-align:center;font-weight:800;font-size:17px;text-decoration:none;padding:14px 18px;border:2.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);margin:12px 0}
+.btn.primary{background:var(--deep);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}
+.meta{color:var(--soft);font-size:15px}
+ul.ing{list-style:none;padding:0;margin:0}
+ul.ing li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--sand)}
+ul.ing li b{color:var(--deep);white-space:nowrap}
+ul.ing li.h{border:0;color:var(--deep);font-family:Rubik,sans-serif;font-weight:800;padding-top:14px}
+ol.steps{padding-left:24px}
+ol.steps li{margin:8px 0}
+.note{background:var(--yellow);border-radius:16px;padding:12px 14px}
