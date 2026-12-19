@@ -13,7 +13,7 @@ const String kPrivacyUrl = '$kSiteUrl/privacy.html';
 const String kAppScheme = 'kuhtyk';
 
 /// Android package / iOS bundle id.
-const String kAppId = 'app.kuhtyk';
+const String kAppId = 'ua.kuhtyk.app';
 const String kPlayStoreUrl = 'https://play.google.com/store/apps/details?id=$kAppId';
 
 /// Web OAuth client id from Google Cloud Console, needed on Android for

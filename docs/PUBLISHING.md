@@ -25,7 +25,7 @@ storeFile=/повний/шлях/kuhtyk-upload.jks
 2. APIs & Services → Library → увімкни **Google Drive API**.
 3. OAuth consent screen: тип External, назва «Кухтик», email підтримки, посилання на політику `https://yarnix-sketch.github.io/kuhtyk/privacy.html`. Scope: `.../auth/drive.file` (не потребує перевірки Google). Опублікуй екран (In production).
 4. Credentials → Create OAuth client ID:
-   - **Android**: пакет `app.kuhtyk`, SHA-1 твого ключа (`keytool -list -v -keystore ~/kuhtyk-upload.jks -alias upload`). Після першого завантаження в Play створи ще один Android-клієнт з SHA-1 з Play Console → Test and release → App integrity → App signing key.
+   - **Android**: пакет `ua.kuhtyk.app`, SHA-1 твого ключа (`keytool -list -v -keystore ~/kuhtyk-upload.jks -alias upload`). Після першого завантаження в Play створи ще один Android-клієнт з SHA-1 з Play Console → Test and release → App integrity → App signing key.
    - **Web application**: скопіюй його Client ID, це `GOOGLE_SERVER_CLIENT_ID`.
 
 ## 4. Сайт для шерінгу і політики (GitHub Pages)
@@ -65,4 +65,4 @@ Create app → назва «Кухтик», мова українська, App, 
 **Testing → Closed testing:** створи трек, додай 12+ тестувальників (email-список), завантаж AAB, розішли посилання на тест. Через 14 днів → Apply for production.
 
 ## 7. iOS (пізніше)
-Потрібні Mac з Xcode і Apple Developer (99 $/рік). Bundle id `app.kuhtyk`. Для Google Drive в `ios/Runner/Info.plist` додати `GIDClientID` (iOS OAuth client) і його reversed client id у `CFBundleURLSchemes`.
+Потрібні Mac з Xcode і Apple Developer (99 $/рік). Bundle id `ua.kuhtyk.app`. Для Google Drive в `ios/Runner/Info.plist` додати `GIDClientID` (iOS OAuth client) і його reversed client id у `CFBundleURLSchemes`.

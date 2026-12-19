@@ -1,4 +1,4 @@
-package app.kuhtyk
+package ua.kuhtyk.app
 
 import io.flutter.embedding.android.FlutterActivity
 

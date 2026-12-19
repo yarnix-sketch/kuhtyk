@@ -16,7 +16,7 @@
 <script>
 // The recipe travels inside the link after "#": gzip + base64url JSON.
 // Nothing is sent to any server.
-const PLAY = 'https://play.google.com/store/apps/details?id=app.kuhtyk';
+const PLAY = 'https://play.google.com/store/apps/details?id=ua.kuhtyk.app';
 const UNITS = {g:['г','г','г'],kg:['кг','кг','кг'],ml:['мл','мл','мл'],l:['л','л','л'],
   tsp:['ч. л.','ч. л.','ч. л.'],tbsp:['ст. л.','ст. л.','ст. л.'],cup:['склянка','склянки','склянок'],
   pcs:['шт.','шт.','шт.'],clove:['зубчик','зубчики','зубчиків'],pinch:['щіпка','щіпки','щіпок'],
@@ -62,7 +62,7 @@ async function main(){
   let d;
   try{d=await decode(payload);}catch(e){app.innerHTML='<p>Посилання пошкоджене. Попроси друга надіслати ще раз.</p>';return;}
   document.title=d.t+' · Кухтик';
-  const intent='intent://r?d='+payload+'#Intent;scheme=kuhtyk;package=app.kuhtyk;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+  const intent='intent://r?d='+payload+'#Intent;scheme=kuhtyk;package=ua.kuhtyk.app;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
   const isAndroid=/Android/i.test(navigator.userAgent);
   const meta=[...(d.c||[]).map(c=>CATS[c]).filter(Boolean), d.m].filter(Boolean).join(' · ');
   let h='';
