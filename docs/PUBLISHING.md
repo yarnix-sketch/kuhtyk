@@ -31,7 +31,7 @@ storeFile=/повний/шлях/kuhtyk-upload.jks
 ## 4. Сайт для шерінгу і політики (GitHub Pages)
 1. У репозиторії `kuhtyk`: Settings → Pages → Source: branch `main`, папка `/docs`.
 2. Сайт буде на `https://yarnix-sketch.github.io/kuhtyk/`. Там: головна, `privacy.html`, і `r/` (сторінка, що відкриває рецепт від друга).
-3. У `docs/privacy.html` заміни `[EMAIL РОЗРОБНИКА]` на свою пошту.
+3. У `docs/privacy.html` пошта підтримки вже вписана: yarnix.support@gmail.com.
 4. *Необовʼязково, щоб посилання відкривались одразу в додатку без браузера:* створи репозиторій `yarnix-sketch.github.io` і поклади туди `.well-known/assetlinks.json` (шаблон у `docs/assetlinks.example.json`, впиши SHA-256 ключа з Play Console). Без цього посилання відкриває сторінку з кнопкою «Відкрити в Кухтику», яка теж запускає додаток.
 
 Якщо назва репозиторію чи адреса сайту інша, зміни її в `lib/config.dart` і в `android/app/src/main/AndroidManifest.xml`.
