@@ -18,4 +18,8 @@ const String kPlayStoreUrl = 'https://play.google.com/store/apps/details?id=$kAp
 
 /// Web OAuth client id from Google Cloud Console, needed on Android for
 /// Google Drive backup. Pass with --dart-define=GOOGLE_SERVER_CLIENT_ID=...
-const String kGoogleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+const String kGoogleServerClientId = String.fromEnvironment(
+  'GOOGLE_SERVER_CLIENT_ID',
+  // Web OAuth client of Google Cloud project "kuhtyk" (public, not a secret).
+  defaultValue: '678542304477-2gl45iiliss7kas827f62c8quk1jhsdo.apps.googleusercontent.com',
+);
